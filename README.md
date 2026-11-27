@@ -55,15 +55,15 @@ The minimum support is 1.5% (277 invoices) and the minimum confidence is 0.5.
 |---|---|---|---|
 | Frequent itemsets | 467 | 467 | 467 |
 | Association rules | 74 | 74 | 74 |
-| Median runtime | 13.60 s | 0.27 s | 1.03 s |
+| Median runtime | 6.69 s | 0.17 s | 0.61 s |
 | Peak memory | 3,569 MB | 8 MB | 50 MB |
-| Fastest at (of 10 thresholds) | 0 | 9 | 1 (0.2%) |
+| Fastest at (of 10 thresholds) | 0 | 8 | 2 (0.25%, 0.2%) |
 
 ## Key Insights
 
 - **Both algorithms return identical results.** Apriori and FP-Growth found the same 467 itemsets with the same support values and the same 74 rules. Both are exact algorithms, so the choice between them is purely about efficiency.
-- **FP-Growth beat standard Apriori by a wide margin.** It was about 13 times faster and used 71 times less memory. Standard Apriori counted 64,620 candidate pairs against all 18,402 invoices (1.19 billion checks), and only 101 of those candidates (0.16%) were frequent. Its memory follows 3 x invoices x C(frequent items, 2) bytes, which reaches an estimated 10.9 GB at 1% support, so it could not be run below 1.5%.
-- **Sparsity made a smarter Apriori the fastest overall.** mlxtend's low-memory mode counts each candidate only on invoices containing its prefix item. That cut the work 38-fold, making it about 4 times faster than FP-Growth at 1.5%. The same sparsity weakens FP-Growth. Its tree stores 1.3 item occurrences per node, almost no compression. FP-Growth overtook low-memory Apriori only once support fell to 0.2%, where there are 45,373 itemsets up to 9 items long.
+- **FP-Growth beat standard Apriori by a wide margin.** It was about 11 times faster and used 71 times less memory. Standard Apriori counted 64,620 candidate pairs against all 18,402 invoices (1.19 billion checks), and only 101 of those candidates (0.16%) were frequent. Its memory follows 3 x invoices x C(frequent items, 2) bytes, which reaches an estimated 10.9 GB at 1% support, so it could not be run below 1.5%.
+- **Sparsity made a smarter Apriori the fastest overall.** mlxtend's low-memory mode counts each candidate only on invoices containing its prefix item. That cut the work 38-fold, making it about 3.5 times faster than FP-Growth at 1.5%. The same sparsity weakens FP-Growth. Its tree stores 1.3 item occurrences per node, almost no compression. FP-Growth overtook low-memory Apriori only once support fell to 0.25%, where there are 23,446 itemsets up to 8 items long.
 - **Customers buy by product range.** All 74 rules connect items from the same range: Regency teacups, lunch bags, jumbo bags, alarm clocks, Christmas ornaments. Even at 0.5% support, only 4 of 4,519 rules link different product types.
 - **The strongest rules point to complete-the-set behavior:**
   - **Regency teacups:** customers with the pink and roses teacups buy the green one 89% of the time (lift 23.8).
